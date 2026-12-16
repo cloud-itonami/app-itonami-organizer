@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace requestCancellation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    category: {
-      displayName: 'Category';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,6 +28,12 @@ export namespace requestCancellation {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    engagementScore: {
+      displayName: 'EngagementScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,34 +53,34 @@ export namespace requestCancellation {
       nullable: false;
       type: 'string';
     };
-    isArchived: {
-      displayName: 'IsArchived';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    itemName: {
-      displayName: 'ItemName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    postContent: {
+      displayName: 'PostContent';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    monthlyCost: {
-      displayName: 'MonthlyCost';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    registeredAt: {
-      displayName: 'RegisteredAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    subscriptionStatus: {
-      displayName: 'SubscriptionStatus';
+    publishedAt: {
+      displayName: 'PublishedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,14 +98,16 @@ export namespace requestCancellation {
   };
 
   /**
-   * Initiates a cancellation workflow for an active subscription, transitioning its status to pending-cancellation.
+   * Initiates a cancellation request for a previously published social post.
    */
   export interface Params {
-    readonly category: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly engagementScore: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -107,15 +115,15 @@ export namespace requestCancellation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly itemName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly monthlyCost?: ActionParam.PrimitiveType<'double'> | null;
+    readonly postContent: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly subscriptionStatus: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace requestCancellation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a cancellation workflow for an active subscription, transitioning its status to pending-cancellation.
+     * Initiates a cancellation request for a previously published social post.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: requestCancellation.Params,
@@ -140,33 +148,34 @@ export namespace requestCancellation {
 }
 
 /**
- * Initiates a cancellation workflow for an active subscription, transitioning its status to pending-cancellation.
+ * Initiates a cancellation request for a previously published social post.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} category
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"double">} engagementScore
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
- * @param {ActionParam.PrimitiveType<"string">} itemName
- * @param {ActionParam.PrimitiveType<"double">} [monthlyCost]
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} subscriptionStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} postContent
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface requestCancellation extends ActionDefinition<requestCancellation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'requestCancellation';
-    description: 'Initiates a cancellation workflow for an active subscription, transitioning its status to pending-cancellation.';
+    description: 'Initiates a cancellation request for a previously published social post.';
     displayName: 'Request Cancellation';
     modifiedEntities: {
-      VaultItem: {
+      SocialPost: {
         created: true;
         modified: false;
       };

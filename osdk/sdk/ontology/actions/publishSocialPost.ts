@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishSocialPost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace publishSocialPost {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    engagementScore: {
+      displayName: 'EngagementScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -41,16 +53,16 @@ export namespace publishSocialPost {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    linkedItemIds: {
-      displayName: 'LinkedItemIds';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     postContent: {
@@ -59,17 +71,17 @@ export namespace publishSocialPost {
       nullable: false;
       type: 'string';
     };
-    postState: {
-      displayName: 'PostState';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,16 @@ export namespace publishSocialPost {
   };
 
   /**
-   * Transitions a social post from review state to published, recording the publication timestamp.
+   * Generates and publishes a social media post derived from collection content through the state machine.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly engagementScore: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -99,15 +115,15 @@ export namespace publishSocialPost {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly linkedItemIds: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly postContent: ActionParam.PrimitiveType<'string'>;
 
-    readonly postState: ActionParam.PrimitiveType<'string'>;
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace publishSocialPost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a social post from review state to published, recording the publication timestamp.
+     * Generates and publishes a social media post derived from collection content through the state machine.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSocialPost.Params,
@@ -132,29 +148,31 @@ export namespace publishSocialPost {
 }
 
 /**
- * Transitions a social post from review state to published, recording the publication timestamp.
+ * Generates and publishes a social media post derived from collection content through the state machine.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"double">} engagementScore
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} linkedItemIds
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} postContent
- * @param {ActionParam.PrimitiveType<"string">} postState
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishSocialPost extends ActionDefinition<publishSocialPost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSocialPost';
-    description: 'Transitions a social post from review state to published, recording the publication timestamp.';
+    description: 'Generates and publishes a social media post derived from collection content through the state machine.';
     displayName: 'Publish Social Post';
     modifiedEntities: {
       SocialPost: {

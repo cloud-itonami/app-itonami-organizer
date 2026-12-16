@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createCollection {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     collectionName: {
       displayName: 'CollectionName';
       multiplicity: false;
@@ -22,12 +28,6 @@ export namespace createCollection {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    description: {
-      displayName: 'Description';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,11 +53,29 @@ export namespace createCollection {
       nullable: false;
       type: 'string';
     };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     itemCount: {
       displayName: 'ItemCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,14 +92,14 @@ export namespace createCollection {
   };
 
   /**
-   * Creates a new collection and optionally seeds it with items matching a search query.
+   * Creates a new named collection for curating vault items.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly collectionName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly description: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -91,7 +109,13 @@ export namespace createCollection {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+
     readonly itemCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace createCollection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new collection and optionally seeds it with items matching a search query.
+     * Creates a new named collection for curating vault items.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createCollection.Params,
@@ -116,27 +140,30 @@ export namespace createCollection {
 }
 
 /**
- * Creates a new collection and optionally seeds it with items matching a search query.
+ * Creates a new named collection for curating vault items.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} collectionName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} description
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
  * @param {ActionParam.PrimitiveType<"integer">} itemCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createCollection extends ActionDefinition<createCollection.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createCollection';
-    description: 'Creates a new collection and optionally seeds it with items matching a search query.';
+    description: 'Creates a new named collection for curating vault items.';
     displayName: 'Create Collection';
     modifiedEntities: {
       Collection: {

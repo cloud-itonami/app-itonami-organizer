@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-organizer under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,24 @@ export const objVaultItem = defineObject({
   apiName: "VaultItem",
   displayName: "Vault Item",
   pluralDisplayName: "Vault Items",
-  description: "A registered digital item or subscription tracked within the organizer vault, carrying classification metadata and lifecycle state.",
+  description: "A registered artifact stored in the Itonami vault, subject to classification and lifecycle management.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    itemName: str(),
-    category: str(),
-    subscriptionStatus: str(),
-    monthlyCost: dbl(),
+    title: str(),
+    sourceUri: str(),
+    classificationLabel: str(),
     registeredAt: ts(),
-    isArchived: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isDeleted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,19 +155,22 @@ export const objCollection = defineObject({
   apiName: "Collection",
   displayName: "Collection",
   pluralDisplayName: "Collections",
-  description: "A named grouping of vault items used to organize related subscriptions or content clusters.",
+  description: "A curated grouping of vault items organized under a named collection.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     collectionName: str(),
-    description: str(),
     itemCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,21 +180,23 @@ export const objClassificationRule = defineObject({
   apiName: "ClassificationRule",
   displayName: "Classification Rule",
   pluralDisplayName: "Classification Rules",
-  description: "A rule that automatically assigns categories or tags to vault items based on pattern matching or heuristics.",
+  description: "A rule that determines how vault items are automatically classified.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    ruleName: str(),
-    matchPattern: str(),
-    targetCategory: str(),
+    ruleExpression: str(),
+    targetLabel: str(),
+    priority: int(),
     isActive: bool(),
-    lastEvaluatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,19 +206,22 @@ export const objTag = defineObject({
   apiName: "Tag",
   displayName: "Tag",
   pluralDisplayName: "Tags",
-  description: "A lightweight label applied to vault items for filtering, discovery, and recommendation scoring.",
+  description: "A lightweight label applied to vault items for discovery and filtering.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    tagLabel: str(),
-    tagCategory: str(),
+    tagName: str(),
     usageCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,21 +231,23 @@ export const objSocialPost = defineObject({
   apiName: "SocialPost",
   displayName: "Social Post",
   pluralDisplayName: "Social Posts",
-  description: "A social media content artifact managed through a state machine for drafting, review, and publication.",
+  description: "A published social media post derived from vault content, governed by a state machine.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     postContent: str(),
-    postState: str(),
-    linkedItemIds: str(),
     publishedAt: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    engagementScore: dbl(),
+    isPublished: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,45 +255,47 @@ export const objSocialPost = defineObject({
 
 export const objVaultStatsSnapshot = defineObject({
   apiName: "VaultStatsSnapshot",
-  displayName: "Vault Statistics Snapshot",
-  pluralDisplayName: "Vault Statistics Snapshots",
-  description: "An immutable point-in-time aggregation of vault metrics including item counts, costs, and subscription health.",
+  displayName: "Vault Stats Snapshot",
+  pluralDisplayName: "Vault Stats Snapshots",
+  description: "An immutable point-in-time snapshot of vault aggregate statistics.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    snapshotDate: ts(),
     totalItems: int(),
-    totalMonthlyCost: dbl(),
-    activeSubscriptions: int(),
-    cancellationRequests: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    totalCollections: int(),
+    snapshotTimestamp: ts(),
+    subscriptionCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCollectionContainsItem = defineLink({
-  apiName: "collectionContainsItem",
+export const linkItemBelongsToCollection = defineLink({
+  apiName: "itemBelongsToCollection",
   one: {
-    object: objCollection,
+    object: objVaultItem,
     metadata: {
-      apiName: "collectionMembers",
-      displayName: "collectionMembers",
-      pluralDisplayName: "collectionMembers",
+      apiName: "collection",
+      displayName: "collection",
+      pluralDisplayName: "collection",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objVaultItem,
+    object: objCollection,
     metadata: {
-      apiName: "parentCollection",
-      displayName: "parentCollection",
-      pluralDisplayName: "parentCollection",
+      apiName: "items",
+      displayName: "items",
+      pluralDisplayName: "items",
       visibility: "NORMAL",
     },
   },
@@ -249,9 +307,9 @@ export const linkItemCarriesTag = defineLink({
   one: {
     object: objVaultItem,
     metadata: {
-      apiName: "itemTags",
-      displayName: "itemTags",
-      pluralDisplayName: "itemTags",
+      apiName: "tag",
+      displayName: "tag",
+      pluralDisplayName: "tag",
       visibility: "NORMAL",
     },
   },
@@ -272,41 +330,41 @@ export const linkRuleClassifiesItem = defineLink({
   one: {
     object: objClassificationRule,
     metadata: {
-      apiName: "ruleMatches",
-      displayName: "ruleMatches",
-      pluralDisplayName: "ruleMatches",
+      apiName: "classifiedItem",
+      displayName: "classifiedItem",
+      pluralDisplayName: "classifiedItem",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objVaultItem,
     metadata: {
-      apiName: "classifiedBy",
-      displayName: "classifiedBy",
-      pluralDisplayName: "classifiedBy",
+      apiName: "applicableRules",
+      displayName: "applicableRules",
+      pluralDisplayName: "applicableRules",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSocialPostReferencesItem = defineLink({
-  apiName: "socialPostReferencesItem",
+export const linkCollectionYieldsSocialPost = defineLink({
+  apiName: "collectionYieldsSocialPost",
   one: {
-    object: objSocialPost,
+    object: objCollection,
     metadata: {
-      apiName: "postReferences",
-      displayName: "postReferences",
-      pluralDisplayName: "postReferences",
+      apiName: "socialPost",
+      displayName: "socialPost",
+      pluralDisplayName: "socialPost",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objVaultItem,
+    object: objSocialPost,
     metadata: {
-      apiName: "referencedByPosts",
-      displayName: "referencedByPosts",
-      pluralDisplayName: "referencedByPosts",
+      apiName: "sourceCollections",
+      displayName: "sourceCollections",
+      pluralDisplayName: "sourceCollections",
       visibility: "NORMAL",
     },
   },
@@ -318,35 +376,81 @@ export const linkSnapshotCoversVault = defineLink({
   one: {
     object: objVaultStatsSnapshot,
     metadata: {
-      apiName: "snapshotItems",
-      displayName: "snapshotItems",
-      pluralDisplayName: "snapshotItems",
+      apiName: "vaultItem",
+      displayName: "vaultItem",
+      pluralDisplayName: "vaultItem",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objVaultItem,
     metadata: {
-      apiName: "coveredBySnapshots",
-      displayName: "coveredBySnapshots",
-      pluralDisplayName: "coveredBySnapshots",
+      apiName: "snapshots",
+      displayName: "snapshots",
+      pluralDisplayName: "snapshots",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiOrganizerToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiOrganizerGovernedRecords",
+      displayName: "itonamiOrganizerGovernedRecords",
+      pluralDisplayName: "itonamiOrganizerGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVaultItem,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiOrganizerToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiOrganizerDomainItems",
+      displayName: "itonamiOrganizerDomainItems",
+      pluralDisplayName: "itonamiOrganizerDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVaultItem,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterVaultItem = defineCreateObjectAction({
   objectType: objVaultItem,
   apiName: "register-vault-item",
   displayName: "Register Vault Item",
-  description: "Registers a new digital item or subscription into the vault, triggering initial classification rule evaluation.",
+  description: "Registers a new item into the Itonami vault with source metadata and initial classification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    itemName: reqStr(),
-    category: reqStr(),
-    subscriptionStatus: reqStr(),
+    title: reqStr(),
+    sourceUri: reqStr(),
+    classificationLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,32 +463,13 @@ export const actionReclassifyItem = defineCreateObjectAction({
   objectType: objVaultItem,
   apiName: "reclassify-item",
   displayName: "Reclassify Item",
-  description: "Re-runs all active classification rules against a vault item to update its category and tag assignments.",
+  description: "Re-evaluates an existing vault item against active classification rules and updates its label.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    itemName: reqStr(),
-    category: reqStr(),
-    subscriptionStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRequestCancellation = defineCreateObjectAction({
-  objectType: objVaultItem,
-  apiName: "request-cancellation",
-  displayName: "Request Cancellation",
-  description: "Initiates a cancellation workflow for an active subscription, transitioning its status to pending-cancellation.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    itemName: reqStr(),
-    category: reqStr(),
-    subscriptionStatus: reqStr(),
+    title: reqStr(),
+    sourceUri: reqStr(),
+    classificationLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,32 +482,13 @@ export const actionCreateCollection = defineCreateObjectAction({
   objectType: objCollection,
   apiName: "create-collection",
   displayName: "Create Collection",
-  description: "Creates a new collection and optionally seeds it with items matching a search query.",
+  description: "Creates a new named collection for curating vault items.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     collectionName: reqStr(),
-    description: reqStr(),
     itemCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSuggestRules = defineCreateObjectAction({
-  objectType: objClassificationRule,
-  apiName: "suggest-rules",
-  displayName: "Suggest Rules",
-  description: "Analyzes existing vault items and proposes new classification rules based on observed patterns.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    ruleName: reqStr(),
-    matchPattern: reqStr(),
-    targetCategory: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -435,13 +501,51 @@ export const actionPublishSocialPost = defineCreateObjectAction({
   objectType: objSocialPost,
   apiName: "publish-social-post",
   displayName: "Publish Social Post",
-  description: "Transitions a social post from review state to published, recording the publication timestamp.",
+  description: "Generates and publishes a social media post derived from collection content through the state machine.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     postContent: reqStr(),
-    postState: reqStr(),
-    linkedItemIds: reqStr(),
+    publishedAt: reqTs(),
+    engagementScore: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRequestCancellation = defineCreateObjectAction({
+  objectType: objSocialPost,
+  apiName: "request-cancellation",
+  displayName: "Request Cancellation",
+  description: "Initiates a cancellation request for a previously published social post.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    postContent: reqStr(),
+    publishedAt: reqTs(),
+    engagementScore: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSuggestRules = defineCreateObjectAction({
+  objectType: objClassificationRule,
+  apiName: "suggest-rules",
+  displayName: "Suggest Rules",
+  description: "Analyzes vault item patterns and proposes new classification rules.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    ruleExpression: reqStr(),
+    targetLabel: reqStr(),
+    priority: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

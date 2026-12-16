@@ -17,36 +17,32 @@ import type {
 
 export namespace VaultStatsSnapshot {
   export type PropertyKeys =
-    | 'activeSubscriptions'
-    | 'cancellationRequests'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'snapshotDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'snapshotTimestamp'
+    | 'subscriptionCount'
+    | 'totalCollections'
     | 'totalItems'
-    | 'totalMonthlyCost'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly snapshotItems: VaultItem.ObjectSet;
+    readonly vaultItem: VaultItem.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveSubscriptions'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeSubscriptions: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CancellationRequests'
-     */
-    readonly cancellationRequests: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +76,39 @@ export namespace VaultStatsSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly snapshotDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotTimestamp'
+     */
+    readonly snapshotTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubscriptionCount'
+     */
+    readonly subscriptionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalCollections'
+     */
+    readonly totalCollections: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TotalItems'
      */
     readonly totalItems: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalMonthlyCost'
-     */
-    readonly totalMonthlyCost: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface VaultStatsSnapshot extends $ObjectTypeDefinition {
     strictProps: VaultStatsSnapshot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VaultStatsSnapshot';
-    description: 'An immutable point-in-time aggregation of vault metrics including item counts, costs, and subscription health.';
-    displayName: 'Vault Statistics Snapshot';
+    description: 'An immutable point-in-time snapshot of vault aggregate statistics.';
+    displayName: 'Vault Stats Snapshot';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +160,13 @@ export interface VaultStatsSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      snapshotItems: $ObjectMetadata.Link<VaultItem, true>;
+      vaultItem: $ObjectMetadata.Link<VaultItem, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +175,9 @@ export interface VaultStatsSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveSubscriptions'
+       *   display name: 'CanonicalTargetId'
        */
-      activeSubscriptions: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CancellationRequests'
-       */
-      cancellationRequests: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +211,39 @@ export interface VaultStatsSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotDate'
+       *   display name: 'OntologyVerificationState'
        */
-      snapshotDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotTimestamp'
+       */
+      snapshotTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubscriptionCount'
+       */
+      subscriptionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalCollections'
+       */
+      totalCollections: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TotalItems'
        */
       totalItems: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalMonthlyCost'
-       */
-      totalMonthlyCost: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

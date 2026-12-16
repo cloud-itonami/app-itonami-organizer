@@ -4,8 +4,9 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Collection } from './Collection.js';
 import type { Tag } from './Tag.js';
 import type { ClassificationRule } from './ClassificationRule.js';
-import type { SocialPost } from './SocialPost.js';
 import type { VaultStatsSnapshot } from './VaultStatsSnapshot.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,35 +22,44 @@ import type {
 
 export namespace VaultItem {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
+    | 'classificationLabel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isArchived'
-    | 'itemName'
-    | 'monthlyCost'
+    | 'isDeleted'
+    | 'ontologyVerificationState'
     | 'registeredAt'
-    | 'subscriptionStatus'
+    | 'repositoryAnchorId'
+    | 'sourceUri'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly classifiedBy: $SingleLinkAccessor<ClassificationRule>;
-    readonly coveredBySnapshots: $SingleLinkAccessor<VaultStatsSnapshot>;
-    readonly itemTags: Tag.ObjectSet;
-    readonly parentCollection: $SingleLinkAccessor<Collection>;
-    readonly referencedByPosts: $SingleLinkAccessor<SocialPost>;
+    readonly applicableRules: $SingleLinkAccessor<ClassificationRule>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly collection: Collection.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly snapshots: $SingleLinkAccessor<VaultStatsSnapshot>;
+    readonly tag: Tag.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationLabel'
+     */
+    readonly classificationLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +93,15 @@ export namespace VaultItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsArchived'
+     *   display name: 'IsDeleted'
      */
-    readonly isArchived: $PropType['boolean'] | undefined;
+    readonly isDeleted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MonthlyCost'
-     */
-    readonly monthlyCost: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,9 +111,21 @@ export namespace VaultItem {
     /**
      *   property status: active
      *
-     *   display name: 'SubscriptionStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly subscriptionStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceUri'
+     */
+    readonly sourceUri: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Title'
+     */
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +168,7 @@ export interface VaultItem extends $ObjectTypeDefinition {
     strictProps: VaultItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VaultItem';
-    description: 'A registered digital item or subscription tracked within the organizer vault, carrying classification metadata and lifecycle state.';
+    description: 'A registered artifact stored in the Itonami vault, subject to classification and lifecycle management.';
     displayName: 'Vault Item';
     icon: {
       type: 'blueprint';
@@ -161,17 +177,18 @@ export interface VaultItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classifiedBy: $ObjectMetadata.Link<ClassificationRule, false>;
-      coveredBySnapshots: $ObjectMetadata.Link<VaultStatsSnapshot, false>;
-      itemTags: $ObjectMetadata.Link<Tag, true>;
-      parentCollection: $ObjectMetadata.Link<Collection, false>;
-      referencedByPosts: $ObjectMetadata.Link<SocialPost, false>;
+      applicableRules: $ObjectMetadata.Link<ClassificationRule, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      collection: $ObjectMetadata.Link<Collection, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      snapshots: $ObjectMetadata.Link<VaultStatsSnapshot, false>;
+      tag: $ObjectMetadata.Link<Tag, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,9 +197,15 @@ export interface VaultItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationLabel'
+       */
+      classificationLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +239,15 @@ export interface VaultItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsArchived'
+       *   display name: 'IsDeleted'
        */
-      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeleted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemName'
+       *   display name: 'OntologyVerificationState'
        */
-      itemName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MonthlyCost'
-       */
-      monthlyCost: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +257,21 @@ export interface VaultItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubscriptionStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      subscriptionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceUri'
+       */
+      sourceUri: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Title'
+       */
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

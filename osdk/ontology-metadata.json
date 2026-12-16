@@ -2,7 +2,7 @@
   "actionTypes": {
     "create-collection": {
       "apiName": "create-collection",
-      "description": "Creates a new collection and optionally seeds it with items matching a search query.",
+      "description": "Creates a new named collection for curating vault items.",
       "displayName": "Create Collection",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "collectionName": {
           "dataType": {
             "type": "string"
@@ -26,15 +35,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "description": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Description",
           "required": true,
           "typeClasses": []
         },
@@ -118,6 +118,15 @@
             }
           }
         },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
         "itemCount": {
           "dataType": {
             "type": "integer"
@@ -125,6 +134,24 @@
           "description": "",
           "displayName": "ItemCount",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -151,7 +178,7 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Transitions a social post from review state to published, recording the publication timestamp.",
+      "description": "Generates and publishes a social media post derived from collection content through the state machine.",
       "displayName": "Publish Social Post",
       "operations": [
         {
@@ -160,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -175,6 +211,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "engagementScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EngagementScore",
           "required": true,
           "typeClasses": []
         },
@@ -249,22 +294,22 @@
             }
           }
         },
-        "isApproved": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "IsPublished",
           "required": false,
           "typeClasses": []
         },
-        "linkedItemIds": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LinkedItemIds",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "postContent": {
@@ -276,21 +321,21 @@
           "required": true,
           "typeClasses": []
         },
-        "postState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PostState",
-          "required": true,
-          "typeClasses": []
-        },
         "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -318,7 +363,7 @@
     },
     "reclassify-item": {
       "apiName": "reclassify-item",
-      "description": "Re-runs all active classification rules against a vault item to update its category and tag assignments.",
+      "description": "Re-evaluates an existing vault item against active classification rules and updates its label.",
       "displayName": "Reclassify Item",
       "operations": [
         {
@@ -327,12 +372,21 @@
         }
       ],
       "parameters": {
-        "category": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Category",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationLabel",
           "required": true,
           "typeClasses": []
         },
@@ -425,30 +479,21 @@
             }
           }
         },
-        "isArchived": {
+        "isDeleted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsArchived",
+          "displayName": "IsDeleted",
           "required": false,
           "typeClasses": []
         },
-        "itemName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ItemName",
-          "required": true,
-          "typeClasses": []
-        },
-        "monthlyCost": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MonthlyCost",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -461,12 +506,30 @@
           "required": false,
           "typeClasses": []
         },
-        "subscriptionStatus": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubscriptionStatus",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceUri",
+          "required": true,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
           "required": true,
           "typeClasses": []
         },
@@ -494,7 +557,7 @@
     },
     "register-vault-item": {
       "apiName": "register-vault-item",
-      "description": "Registers a new digital item or subscription into the vault, triggering initial classification rule evaluation.",
+      "description": "Registers a new item into the Itonami vault with source metadata and initial classification.",
       "displayName": "Register Vault Item",
       "operations": [
         {
@@ -503,12 +566,21 @@
         }
       ],
       "parameters": {
-        "category": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Category",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationLabel",
           "required": true,
           "typeClasses": []
         },
@@ -601,30 +673,21 @@
             }
           }
         },
-        "isArchived": {
+        "isDeleted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsArchived",
+          "displayName": "IsDeleted",
           "required": false,
           "typeClasses": []
         },
-        "itemName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ItemName",
-          "required": true,
-          "typeClasses": []
-        },
-        "monthlyCost": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MonthlyCost",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -637,12 +700,30 @@
           "required": false,
           "typeClasses": []
         },
-        "subscriptionStatus": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubscriptionStatus",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceUri",
+          "required": true,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
           "required": true,
           "typeClasses": []
         },
@@ -670,22 +751,22 @@
     },
     "request-cancellation": {
       "apiName": "request-cancellation",
-      "description": "Initiates a cancellation workflow for an active subscription, transitioning its status to pending-cancellation.",
+      "description": "Initiates a cancellation request for a previously published social post.",
       "displayName": "Request Cancellation",
       "operations": [
         {
-          "objectTypeApiName": "VaultItem",
+          "objectTypeApiName": "SocialPost",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "category": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Category",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -703,6 +784,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "engagementScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EngagementScore",
           "required": true,
           "typeClasses": []
         },
@@ -777,49 +867,49 @@
             }
           }
         },
-        "isArchived": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsArchived",
+          "displayName": "IsPublished",
           "required": false,
           "typeClasses": []
         },
-        "itemName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ItemName",
-          "required": true,
-          "typeClasses": []
-        },
-        "monthlyCost": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MonthlyCost",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "registeredAt": {
+        "postContent": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostContent",
+          "required": true,
+          "typeClasses": []
+        },
+        "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegisteredAt",
-          "required": false,
+          "displayName": "PublishedAt",
+          "required": true,
           "typeClasses": []
         },
-        "subscriptionStatus": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubscriptionStatus",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -846,7 +936,7 @@
     },
     "suggest-rules": {
       "apiName": "suggest-rules",
-      "description": "Analyzes existing vault items and proposes new classification rules based on observed patterns.",
+      "description": "Analyzes vault item patterns and proposes new classification rules.",
       "displayName": "Suggest Rules",
       "operations": [
         {
@@ -855,6 +945,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -953,39 +1052,48 @@
           "required": false,
           "typeClasses": []
         },
-        "lastEvaluatedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastEvaluatedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "matchPattern": {
+        "priority": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "MatchPattern",
+          "displayName": "Priority",
           "required": true,
           "typeClasses": []
         },
-        "ruleName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleName",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleExpression": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleExpression",
           "required": true,
           "typeClasses": []
         },
-        "targetCategory": {
+        "targetLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetCategory",
+          "displayName": "TargetLabel",
           "required": true,
           "typeClasses": []
         },
@@ -1014,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-organizer under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ClassificationRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1133,9 +1233,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "ruleMatches",
+          "apiName": "classifiedItem",
           "cardinality": "MANY",
-          "displayName": "ruleMatches",
+          "displayName": "classifiedItem",
           "linkTypeRid": "ri.ClassificationRule.rule-classifies-item.VaultItem",
           "objectTypeApiName": "VaultItem",
           "status": "ACTIVE"
@@ -1145,7 +1245,7 @@
         "aliases": [],
         "apiName": "ClassificationRule",
         "datasources": [],
-        "description": "A rule that automatically assigns categories or tags to vault items based on pattern matching or heuristics.",
+        "description": "A rule that determines how vault items are automatically classified.",
         "displayName": "Classification Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1155,6 +1255,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ClassificationRule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1227,48 +1339,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.ClassificationRule.lastEvaluatedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ClassificationRule.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchPattern": {
+          "priority": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "MatchPattern",
-            "rid": "ri.ClassificationRule.matchPattern",
+            "displayName": "Priority",
+            "rid": "ri.ClassificationRule.priority",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleName",
-            "rid": "ri.ClassificationRule.ruleName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ClassificationRule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetCategory": {
+          "ruleExpression": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetCategory",
-            "rid": "ri.ClassificationRule.targetCategory",
+            "displayName": "RuleExpression",
+            "rid": "ri.ClassificationRule.ruleExpression",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetLabel",
+            "rid": "ri.ClassificationRule.targetLabel",
             "status": {
               "type": "active"
             },
@@ -1309,7 +1433,7 @@
     "Collection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1318,11 +1442,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "collectionMembers",
-          "cardinality": "MANY",
-          "displayName": "collectionMembers",
-          "linkTypeRid": "ri.Collection.collection-contains-item.VaultItem",
+          "apiName": "items",
+          "cardinality": "ONE",
+          "displayName": "items",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VaultItem.item-belongs-to-collection.Collection",
           "objectTypeApiName": "VaultItem",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "socialPost",
+          "cardinality": "MANY",
+          "displayName": "socialPost",
+          "linkTypeRid": "ri.Collection.collection-yields-social-post.SocialPost",
+          "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
       ],
@@ -1330,7 +1463,7 @@
         "aliases": [],
         "apiName": "Collection",
         "datasources": [],
-        "description": "A named grouping of vault items used to organize related subscriptions or content clusters.",
+        "description": "A curated grouping of vault items organized under a named collection.",
         "displayName": "Collection",
         "icon": {
           "color": "#2D72D2",
@@ -1340,6 +1473,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Collection.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "collectionName": {
             "dataType": {
               "type": "string"
@@ -1358,18 +1503,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.Collection.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "description": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Description",
-            "rid": "ri.Collection.description",
             "status": {
               "type": "active"
             },
@@ -1424,12 +1557,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.Collection.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "itemCount": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "ItemCount",
             "rid": "ri.Collection.itemCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Collection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Collection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1470,7 +1639,7 @@
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1479,11 +1648,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "postReferences",
-          "cardinality": "MANY",
-          "displayName": "postReferences",
-          "linkTypeRid": "ri.SocialPost.social-post-references-item.VaultItem",
-          "objectTypeApiName": "VaultItem",
+          "apiName": "sourceCollections",
+          "cardinality": "ONE",
+          "displayName": "sourceCollections",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Collection.collection-yields-social-post.SocialPost",
+          "objectTypeApiName": "Collection",
           "status": "ACTIVE"
         }
       ],
@@ -1491,7 +1661,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A social media content artifact managed through a state machine for drafting, review, and publication.",
+        "description": "A published social media post derived from vault content, governed by a state machine.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1501,6 +1671,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1519,6 +1701,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SocialPost.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engagementScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EngagementScore",
+            "rid": "ri.SocialPost.engagementScore",
             "status": {
               "type": "active"
             },
@@ -1561,24 +1755,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.SocialPost.isApproved",
+            "displayName": "IsPublished",
+            "rid": "ri.SocialPost.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "linkedItemIds": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LinkedItemIds",
-            "rid": "ri.SocialPost.linkedItemIds",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1597,24 +1791,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PostState",
-            "rid": "ri.SocialPost.postState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "publishedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "PublishedAt",
             "rid": "ri.SocialPost.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1655,7 +1849,7 @@
     "Tag": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1677,7 +1871,7 @@
         "aliases": [],
         "apiName": "Tag",
         "datasources": [],
-        "description": "A lightweight label applied to vault items for filtering, discovery, and recommendation scoring.",
+        "description": "A lightweight label applied to vault items for discovery and filtering.",
         "displayName": "Tag",
         "icon": {
           "color": "#2D72D2",
@@ -1687,6 +1881,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Tag.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1747,24 +1953,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tagCategory": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TagCategory",
-            "rid": "ri.Tag.tagCategory",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Tag.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tagLabel": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TagLabel",
-            "rid": "ri.Tag.tagLabel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Tag.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.Tag.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tagName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TagName",
+            "rid": "ri.Tag.tagName",
             "status": {
               "type": "active"
             },
@@ -1817,7 +2047,7 @@
     "VaultItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1826,47 +2056,55 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCollection",
-          "cardinality": "ONE",
-          "displayName": "parentCollection",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Collection.collection-contains-item.VaultItem",
+          "apiName": "collection",
+          "cardinality": "MANY",
+          "displayName": "collection",
+          "linkTypeRid": "ri.VaultItem.item-belongs-to-collection.Collection",
           "objectTypeApiName": "Collection",
           "status": "ACTIVE"
         },
         {
-          "apiName": "itemTags",
+          "apiName": "tag",
           "cardinality": "MANY",
-          "displayName": "itemTags",
+          "displayName": "tag",
           "linkTypeRid": "ri.VaultItem.item-carries-tag.Tag",
           "objectTypeApiName": "Tag",
           "status": "ACTIVE"
         },
         {
-          "apiName": "classifiedBy",
+          "apiName": "applicableRules",
           "cardinality": "ONE",
-          "displayName": "classifiedBy",
+          "displayName": "applicableRules",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ClassificationRule.rule-classifies-item.VaultItem",
           "objectTypeApiName": "ClassificationRule",
           "status": "ACTIVE"
         },
         {
-          "apiName": "referencedByPosts",
+          "apiName": "snapshots",
           "cardinality": "ONE",
-          "displayName": "referencedByPosts",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPost.social-post-references-item.VaultItem",
-          "objectTypeApiName": "SocialPost",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "coveredBySnapshots",
-          "cardinality": "ONE",
-          "displayName": "coveredBySnapshots",
+          "displayName": "snapshots",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.VaultStatsSnapshot.snapshot-covers-vault.VaultItem",
           "objectTypeApiName": "VaultStatsSnapshot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-organizer-to-repository-anchor.VaultItem",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-organizer-to-canonical-parent.VaultItem",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1874,7 +2112,7 @@
         "aliases": [],
         "apiName": "VaultItem",
         "datasources": [],
-        "description": "A registered digital item or subscription tracked within the organizer vault, carrying classification metadata and lifecycle state.",
+        "description": "A registered artifact stored in the Itonami vault, subject to classification and lifecycle management.",
         "displayName": "Vault Item",
         "icon": {
           "color": "#2D72D2",
@@ -1884,12 +2122,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "category": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Category",
-            "rid": "ri.VaultItem.category",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VaultItem.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationLabel",
+            "rid": "ri.VaultItem.classificationLabel",
             "status": {
               "type": "active"
             },
@@ -1956,36 +2206,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isArchived": {
+          "isDeleted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsArchived",
-            "rid": "ri.VaultItem.isArchived",
+            "displayName": "IsDeleted",
+            "rid": "ri.VaultItem.isDeleted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "itemName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ItemName",
-            "rid": "ri.VaultItem.itemName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "monthlyCost": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MonthlyCost",
-            "rid": "ri.VaultItem.monthlyCost",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VaultItem.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2004,12 +2242,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subscriptionStatus": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubscriptionStatus",
-            "rid": "ri.VaultItem.subscriptionStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VaultItem.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceUri": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceUri",
+            "rid": "ri.VaultItem.sourceUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.VaultItem.title",
             "status": {
               "type": "active"
             },
@@ -2050,7 +2312,7 @@
     "VaultStatsSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2059,9 +2321,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "snapshotItems",
+          "apiName": "vaultItem",
           "cardinality": "MANY",
-          "displayName": "snapshotItems",
+          "displayName": "vaultItem",
           "linkTypeRid": "ri.VaultStatsSnapshot.snapshot-covers-vault.VaultItem",
           "objectTypeApiName": "VaultItem",
           "status": "ACTIVE"
@@ -2071,8 +2333,8 @@
         "aliases": [],
         "apiName": "VaultStatsSnapshot",
         "datasources": [],
-        "description": "An immutable point-in-time aggregation of vault metrics including item counts, costs, and subscription health.",
-        "displayName": "Vault Statistics Snapshot",
+        "description": "An immutable point-in-time snapshot of vault aggregate statistics.",
+        "displayName": "Vault Stats Snapshot",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2081,24 +2343,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeSubscriptions": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ActiveSubscriptions",
-            "rid": "ri.VaultStatsSnapshot.activeSubscriptions",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cancellationRequests": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "CancellationRequests",
-            "rid": "ri.VaultStatsSnapshot.cancellationRequests",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VaultStatsSnapshot.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2165,12 +2415,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotDate": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VaultStatsSnapshot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VaultStatsSnapshot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SnapshotDate",
-            "rid": "ri.VaultStatsSnapshot.snapshotDate",
+            "displayName": "SnapshotTimestamp",
+            "rid": "ri.VaultStatsSnapshot.snapshotTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subscriptionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SubscriptionCount",
+            "rid": "ri.VaultStatsSnapshot.subscriptionCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalCollections": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalCollections",
+            "rid": "ri.VaultStatsSnapshot.totalCollections",
             "status": {
               "type": "active"
             },
@@ -2183,18 +2481,6 @@
             },
             "displayName": "TotalItems",
             "rid": "ri.VaultStatsSnapshot.totalItems",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalMonthlyCost": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TotalMonthlyCost",
-            "rid": "ri.VaultStatsSnapshot.totalMonthlyCost",
             "status": {
               "type": "active"
             },
@@ -2231,54 +2517,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiOrganizerGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiOrganizerGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-organizer-to-repository-anchor.VaultItem",
+          "objectTypeApiName": "VaultItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiOrganizerDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiOrganizerDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-organizer-to-canonical-parent.VaultItem",
+          "objectTypeApiName": "VaultItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOrganizer",
-    "description": "A digital vault management ontology for registering, classifying, tagging, and organizing subscription items across collections with automated rule-based reclassification and social content lifecycle",
-    "displayName": "Itonami Organizer Ontology",
+    "description": "Ontology for a digital vault that registers, classifies, tags, and curates items into collections with subscription-aware social publishing.",
+    "displayName": "Itonami Organizer Vault",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-organizer-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
