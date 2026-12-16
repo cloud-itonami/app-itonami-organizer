@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace suggestRules {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,26 +53,32 @@ export namespace suggestRules {
       nullable: true;
       type: 'boolean';
     };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    matchPattern: {
-      displayName: 'MatchPattern';
+    priority: {
+      displayName: 'Priority';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ruleExpression: {
+      displayName: 'RuleExpression';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ruleName: {
-      displayName: 'RuleName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    targetCategory: {
-      displayName: 'TargetCategory';
+    targetLabel: {
+      displayName: 'TargetLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +98,11 @@ export namespace suggestRules {
   };
 
   /**
-   * Analyzes existing vault items and proposes new classification rules based on observed patterns.
+   * Analyzes vault item patterns and proposes new classification rules.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,13 +115,15 @@ export namespace suggestRules {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly matchPattern: ActionParam.PrimitiveType<'string'>;
+    readonly priority: ActionParam.PrimitiveType<'integer'>;
 
-    readonly ruleName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetCategory: ActionParam.PrimitiveType<'string'>;
+    readonly ruleExpression: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace suggestRules {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Analyzes existing vault items and proposes new classification rules based on observed patterns.
+     * Analyzes vault item patterns and proposes new classification rules.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: suggestRules.Params,
@@ -132,29 +148,31 @@ export namespace suggestRules {
 }
 
 /**
- * Analyzes existing vault items and proposes new classification rules based on observed patterns.
+ * Analyzes vault item patterns and proposes new classification rules.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
- * @param {ActionParam.PrimitiveType<"string">} matchPattern
- * @param {ActionParam.PrimitiveType<"string">} ruleName
- * @param {ActionParam.PrimitiveType<"string">} targetCategory
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} priority
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} ruleExpression
+ * @param {ActionParam.PrimitiveType<"string">} targetLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface suggestRules extends ActionDefinition<suggestRules.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'suggestRules';
-    description: 'Analyzes existing vault items and proposes new classification rules based on observed patterns.';
+    description: 'Analyzes vault item patterns and proposes new classification rules.';
     displayName: 'Suggest Rules';
     modifiedEntities: {
       ClassificationRule: {

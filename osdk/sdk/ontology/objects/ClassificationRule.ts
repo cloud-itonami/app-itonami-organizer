@@ -17,24 +17,32 @@ import type {
 
 export namespace ClassificationRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastEvaluatedAt'
-    | 'matchPattern'
-    | 'ruleName'
-    | 'targetCategory'
+    | 'ontologyVerificationState'
+    | 'priority'
+    | 'repositoryAnchorId'
+    | 'ruleExpression'
+    | 'targetLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ruleMatches: VaultItem.ObjectSet;
+    readonly classifiedItem: VaultItem.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace ClassificationRule {
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatchPattern'
+     *   display name: 'Priority'
      */
-    readonly matchPattern: $PropType['string'] | undefined;
+    readonly priority: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetCategory'
+     *   display name: 'RuleExpression'
      */
-    readonly targetCategory: $PropType['string'] | undefined;
+    readonly ruleExpression: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetLabel'
+     */
+    readonly targetLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ClassificationRule extends $ObjectTypeDefinition {
     strictProps: ClassificationRule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClassificationRule';
-    description: 'A rule that automatically assigns categories or tags to vault items based on pattern matching or heuristics.';
+    description: 'A rule that determines how vault items are automatically classified.';
     displayName: 'Classification Rule';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface ClassificationRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ruleMatches: $ObjectMetadata.Link<VaultItem, true>;
+      classifiedItem: $ObjectMetadata.Link<VaultItem, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface ClassificationRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatchPattern'
+       *   display name: 'Priority'
        */
-      matchPattern: $PropertyDef<'string', 'nullable', 'single'>;
+      priority: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleName'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetCategory'
+       *   display name: 'RuleExpression'
        */
-      targetCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ruleExpression: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetLabel'
+       */
+      targetLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

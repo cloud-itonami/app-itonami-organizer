@@ -6,61 +6,69 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-organizer")
   (:iri-base "https://itonami.cloud/ns/itonami-organizer#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-organizer/VaultItem
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organizer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-organizer/entityId)
-    (:required [:itonami-organizer/entityId :itonami-organizer/itemName :itonami-organizer/category :itonami-organizer/subscriptionStatus :itonami-organizer/monthlyCost :itonami-organizer/registeredAt :itonami-organizer/isArchived])
-    (:invariant "An item in cancelled state must not have any active subscription links; archived items are excluded from recommendation scoring.")
-    (:meaning "State machine governing the lifecycle of a vault item from registration through active, cancelled, and archived states."))
+    (:required [:itonami-organizer/entityId :itonami-organizer/title :itonami-organizer/sourceUri :itonami-organizer/classificationLabel :itonami-organizer/registeredAt :itonami-organizer/isDeleted])
+    (:invariant "An item must be in REGISTERED state before any classification or tagging action can be applied.")
+    (:meaning "Governs the state transitions of a vault item from registration through classification to deletion."))
 
   (class :itonami-organizer/Collection
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organizer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-organizer/entityId)
-    (:required [:itonami-organizer/entityId :itonami-organizer/collectionName :itonami-organizer/description :itonami-organizer/itemCount])
-    (:invariant "Every vault item in a collection must exist as a registered entity; removing an item from a collection decrements itemCount atomically.")
-    (:meaning "Invariant ensuring referential integrity between collections and their member items."))
+    (:required [:itonami-organizer/entityId :itonami-organizer/collectionName :itonami-organizer/itemCount :itonami-organizer/isActive])
+    (:invariant "A vault item can belong to at most one active collection at any given time.")
+    (:meaning "Enforces the relationship between vault items and collections, ensuring referential integrity."))
 
   (class :itonami-organizer/ClassificationRule
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organizer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-organizer/entityId)
-    (:required [:itonami-organizer/entityId :itonami-organizer/ruleName :itonami-organizer/matchPattern :itonami-organizer/targetCategory :itonami-organizer/isActive :itonami-organizer/lastEvaluatedAt])
-    (:invariant "A rule evaluation must be idempotent; re-running the same rule on an unchanged item produces identical classification output.")
-    (:meaning "Encapsulates the evaluation environment for classification rules including item state and existing tag assignments."))
+    (:required [:itonami-organizer/entityId :itonami-organizer/ruleExpression :itonami-organizer/targetLabel :itonami-organizer/priority :itonami-organizer/isActive])
+    (:invariant "Rules are evaluated in descending priority order; the first matching rule determines the classification label.")
+    (:meaning "Evaluates active classification rules against vault items in priority order."))
 
   (class :itonami-organizer/Tag
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organizer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-organizer/entityId)
-    (:required [:itonami-organizer/entityId :itonami-organizer/tagLabel :itonami-organizer/tagCategory :itonami-organizer/usageCount])
-    (:invariant "A post cannot transition to published without passing through review; archived posts are immutable and cannot be reactivated.")
-    (:meaning "Defines the valid state transitions for social posts: draft → review → published → archived."))
+    (:required [:itonami-organizer/entityId :itonami-organizer/tagName :itonami-organizer/usageCount :itonami-organizer/statusLabel])
+    (:invariant "A social post cannot transition to PUBLISHED state unless its source collection is active and egress is permitted.")
+    (:meaning "Manages the lifecycle of a social post from draft through publication to cancellation."))
 
   (class :itonami-organizer/SocialPost
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organizer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-organizer/entityId)
-    (:required [:itonami-organizer/entityId :itonami-organizer/postContent :itonami-organizer/postState :itonami-organizer/linkedItemIds :itonami-organizer/publishedAt :itonami-organizer/isApproved])
-    (:invariant "Subscription detection must produce a confidence score; items below the confidence threshold are flagged for manual review rather than auto-")
-    (:meaning "Pattern-matching concept that identifies recurring billing signals within vault item metadata."))
+    (:required [:itonami-organizer/entityId :itonami-organizer/postContent :itonami-organizer/publishedAt :itonami-organizer/engagementScore :itonami-organizer/isPublished])
+    (:invariant "Subscription detection runs only on items with classificationLabel matching 'subscription-*' patterns.")
+    (:meaning "Detects and tracks subscription patterns across vault items to drive recommendation and cancellation workflows."))
 
   (class :itonami-organizer/VaultStatsSnapshot
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organizer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-organizer/entityId)
-    (:required [:itonami-organizer/entityId :itonami-organizer/snapshotDate :itonami-organizer/totalItems :itonami-organizer/totalMonthlyCost :itonami-organizer/activeSubscriptions :itonami-organizer/cancellationRequests])
+    (:required [:itonami-organizer/entityId :itonami-organizer/totalItems :itonami-organizer/totalCollections :itonami-organizer/snapshotTimestamp :itonami-organizer/subscriptionCount])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An immutable point-in-time aggregation of vault metrics including item counts, costs, and subscription health."))
+    (:meaning "An immutable point-in-time snapshot of vault aggregate statistics."))
 
-  (relation :itonami-organizer/collectionContainsItem
-    (:from :itonami-organizer/Collection)
-    (:to :itonami-organizer/VaultItem)
+  (relation :itonami-organizer/itemBelongsToCollection
+    (:from :itonami-organizer/VaultItem)
+    (:to :itonami-organizer/Collection)
     (:foreign-key :itonami-organizer/entityId))
 
   (relation :itonami-organizer/itemCarriesTag
@@ -73,9 +81,9 @@
     (:to :itonami-organizer/VaultItem)
     (:foreign-key :itonami-organizer/entityId))
 
-  (relation :itonami-organizer/socialPostReferencesItem
-    (:from :itonami-organizer/SocialPost)
-    (:to :itonami-organizer/VaultItem)
+  (relation :itonami-organizer/collectionYieldsSocialPost
+    (:from :itonami-organizer/Collection)
+    (:to :itonami-organizer/SocialPost)
     (:foreign-key :itonami-organizer/entityId))
 
   (relation :itonami-organizer/snapshotCoversVault
@@ -83,40 +91,52 @@
     (:to :itonami-organizer/VaultItem)
     (:foreign-key :itonami-organizer/entityId))
 
+  (cross-relation :itonami-organizer/itonamiOrganizerToRepositoryAnchor
+    (:from :itonami-organizer/VaultItem)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-organizer/repositoryAnchorId))
+
+  (cross-relation :itonami-organizer/itonamiOrganizerToCanonicalParent
+    (:from :itonami-organizer/VaultItem)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-organizer/canonicalTargetId))
+
   (action :itonami-organizer/register-vault-item
     (:target :itonami-organizer/VaultItem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new digital item or subscription into the vault, triggering initial classification rule evaluation."))
+    (:meaning "Registers a new item into the Itonami vault with source metadata and initial classification."))
 
   (action :itonami-organizer/reclassify-item
     (:target :itonami-organizer/VaultItem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Re-runs all active classification rules against a vault item to update its category and tag assignments."))
-
-  (action :itonami-organizer/request-cancellation
-    (:target :itonami-organizer/VaultItem)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Initiates a cancellation workflow for an active subscription, transitioning its status to pending-cancellation."))
+    (:meaning "Re-evaluates an existing vault item against active classification rules and updates its label."))
 
   (action :itonami-organizer/create-collection
     (:target :itonami-organizer/Collection)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new collection and optionally seeds it with items matching a search query."))
-
-  (action :itonami-organizer/suggest-rules
-    (:target :itonami-organizer/ClassificationRule)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Analyzes existing vault items and proposes new classification rules based on observed patterns."))
+    (:meaning "Creates a new named collection for curating vault items."))
 
   (action :itonami-organizer/publish-social-post
     (:target :itonami-organizer/SocialPost)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions a social post from review state to published, recording the publication timestamp."))
+    (:meaning "Generates and publishes a social media post derived from collection content through the state machine."))
+
+  (action :itonami-organizer/request-cancellation
+    (:target :itonami-organizer/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a cancellation request for a previously published social post."))
+
+  (action :itonami-organizer/suggest-rules
+    (:target :itonami-organizer/ClassificationRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Analyzes vault item patterns and proposes new classification rules."))
 
 )

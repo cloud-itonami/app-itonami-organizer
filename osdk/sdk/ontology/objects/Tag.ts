@@ -17,13 +17,16 @@ import type {
 
 export namespace Tag {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'tagCategory'
-    | 'tagLabel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
+    | 'tagName'
     | 'updatedAt'
     | 'usageCount'
     | 'validationDigest';
@@ -33,6 +36,12 @@ export namespace Tag {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,15 +75,27 @@ export namespace Tag {
     /**
      *   property status: active
      *
-     *   display name: 'TagCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly tagCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TagLabel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tagLabel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TagName'
+     */
+    readonly tagName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface Tag extends $ObjectTypeDefinition {
     strictProps: Tag.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Tag';
-    description: 'A lightweight label applied to vault items for filtering, discovery, and recommendation scoring.';
+    description: 'A lightweight label applied to vault items for discovery and filtering.';
     displayName: 'Tag';
     icon: {
       type: 'blueprint';
@@ -132,10 +153,10 @@ export interface Tag extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       taggedItems: $ObjectMetadata.Link<VaultItem, false>;
@@ -144,6 +165,12 @@ export interface Tag extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +204,27 @@ export interface Tag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TagCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      tagCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TagLabel'
+       *   display name: 'RepositoryAnchorId'
        */
-      tagLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TagName'
+       */
+      tagName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

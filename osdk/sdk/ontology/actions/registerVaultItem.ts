@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerVaultItem {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    category: {
-      displayName: 'Category';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationLabel: {
+      displayName: 'ClassificationLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,23 +53,17 @@ export namespace registerVaultItem {
       nullable: false;
       type: 'string';
     };
-    isArchived: {
-      displayName: 'IsArchived';
+    isDeleted: {
+      displayName: 'IsDeleted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    itemName: {
-      displayName: 'ItemName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    monthlyCost: {
-      displayName: 'MonthlyCost';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     registeredAt: {
       displayName: 'RegisteredAt';
@@ -71,8 +71,20 @@ export namespace registerVaultItem {
       nullable: true;
       type: 'timestamp';
     };
-    subscriptionStatus: {
-      displayName: 'SubscriptionStatus';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceUri: {
+      displayName: 'SourceUri';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    title: {
+      displayName: 'Title';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,10 +104,12 @@ export namespace registerVaultItem {
   };
 
   /**
-   * Registers a new digital item or subscription into the vault, triggering initial classification rule evaluation.
+   * Registers a new item into the Itonami vault with source metadata and initial classification.
    */
   export interface Params {
-    readonly category: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +121,17 @@ export namespace registerVaultItem {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeleted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly itemName: ActionParam.PrimitiveType<'string'>;
-
-    readonly monthlyCost?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly subscriptionStatus: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceUri: ActionParam.PrimitiveType<'string'>;
+
+    readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace registerVaultItem {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new digital item or subscription into the vault, triggering initial classification rule evaluation.
+     * Registers a new item into the Itonami vault with source metadata and initial classification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerVaultItem.Params,
@@ -140,30 +156,32 @@ export namespace registerVaultItem {
 }
 
 /**
- * Registers a new digital item or subscription into the vault, triggering initial classification rule evaluation.
+ * Registers a new item into the Itonami vault with source metadata and initial classification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} category
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
- * @param {ActionParam.PrimitiveType<"string">} itemName
- * @param {ActionParam.PrimitiveType<"double">} [monthlyCost]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeleted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} subscriptionStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceUri
+ * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerVaultItem extends ActionDefinition<registerVaultItem.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerVaultItem';
-    description: 'Registers a new digital item or subscription into the vault, triggering initial classification rule evaluation.';
+    description: 'Registers a new item into the Itonami vault with source metadata and initial classification.';
     displayName: 'Register Vault Item';
     modifiedEntities: {
       VaultItem: {
